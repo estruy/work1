@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Изменяем кириллицу на латиницу по клику — Мир кофе</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header id="top">
+    <a href="index.html">
+      <img src="img/logo.png" width="48" height="48" alt="На главную">
+    </a>
+    <h1>Мир кофе</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="sorts.html">Сорта</a>
+    <a href="brewing.html">Заваривание</a>
+    <a href="gallery.html">Галерея</a>
+    <a href="dom_read.html">DOM: чтение</a>
+    <a href="dom_change.html" class="active">DOM: события</a>
+    <a href="algo.html">Алгоритм</a>
+    <a href="contacts.html">Контакты</a>
+    <a href="order.html">Заказ</a>
+    <a href="sorts.html#arabica">К арабике</a>
+    <a href="https://ru.wikipedia.org/wiki/Кофе" target="_blank" rel="noopener">Википедия</a>
+    <a href="https://www.ico.org" target="_blank" rel="noopener">ICO</a>
+  </nav>
+
+  <main>
+
+    <h2>Изменяем кириллицу на латиницу по клику</h2>
+
+    <div class="pass">
+      <b>Страница 2</b>
+      <p><b>Фамилия: </b><span>Дмитрук</span></p>
+      <p><b>Имя: </b><span>Егор</span></p>
+      <p><b>Год рождения: </b><span>2007</span></p>
+      <p><b>Отчество: </b><span>Андреевич</span></p>
+      <p><b>Пол: </b><span>муж.</span></p>
+      <p><b>Дата рождения: </b><span>09.09.2007</span></p>
+      <p><b>Место рождения: </b><span>г. СПБ</span></p>
+    </div>
+
+    <div class="pass">
+      <b>Страница 3</b>
+      <p><b>Кем выдан: </b><span>ГУ МВД России по г. СПБ</span></p>
+      <p><b>Дата выдачи: </b><span>20.03.2019</span></p>
+      <p><b>Код подразделения: </b><span>770-001</span></p>
+      <p><b>Серия и номер: </b><span>45 19 123456</span></p>
+      <p><b>Регистрация: </b><span>г. СПБ, ул. Турку, д. 1, кв. 1</span></p>
+    </div>
+
+    <button onclick="translit()">Кириллица → латиница</button>
+    <button onclick="location.reload()">Вернуть</button>
+
+    <div class="up"><a href="#top">К началу</a></div>
+
+  </main>
+
+  <footer>Учебный сайт</footer>
+
+  <script>
+    var map = {
+      'А': 'A',  'Б': 'B',  'В': 'V',  'Г': 'G',  'Д': 'D',
+      'Е': 'E',  'Ё': 'E',  'Ж': 'Zh', 'З': 'Z',  'И': 'I',
+      'Й': 'Y',  'К': 'K',  'Л': 'L',  'М': 'M',  'Н': 'N',
+      'О': 'O',  'П': 'P',  'Р': 'R',  'С': 'S',  'Т': 'T',
+      'У': 'U',  'Ф': 'F',  'Х': 'Kh', 'Ц': 'Ts', 'Ч': 'Ch',
+      'Ш': 'Sh', 'Щ': 'Shch', 'Ъ': '', 'Ы': 'Y',  'Ь': '',
+      'Э': 'E',  'Ю': 'Yu', 'Я': 'Ya'
+    };
+
+    function lat(text) {
+      return text.split('').map(function (c) {
+        var upper = c.toUpperCase();
+        var r = map[upper];
+
+        if (r === undefined) {
+          return c;
+        }
+        return (c === upper) ? r : r.toLowerCase();
+      }).join('');
+    }
+
+    function translit() {
+      var p = document.getElementsByTagName('p');
+
+      for (var k = 0; k < p.length; k++) {
+        var node = p[k].childNodes[1];
+        node.innerText = lat(node.innerText);
+      }
+    }
+  </script>
+
+</body>
+
+</html>

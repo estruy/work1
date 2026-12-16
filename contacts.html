@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Контакты — Мир кофе</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header id="top">
+    <a href="index.html">
+      <img src="img/logo.png" width="48" height="48" alt="На главную">
+    </a>
+    <h1>Мир кофе</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="sorts.html">Сорта</a>
+    <a href="brewing.html">Заваривание</a>
+    <a href="gallery.html">Галерея</a>
+    <a href="dom_read.html">DOM: чтение</a>
+    <a href="dom_change.html">DOM: события</a>
+    <a href="algo.html">Алгоритм</a>
+    <a href="contacts.html" class="active">Контакты</a>
+    <a href="order.html">Заказ</a>
+    <a href="sorts.html#arabica">К арабике</a>
+    <a href="https://ru.wikipedia.org/wiki/Кофе" target="_blank" rel="noopener">Википедия</a>
+    <a href="https://www.ico.org" target="_blank" rel="noopener">ICO</a>
+  </nav>
+
+  <main>
+
+    <h2>Контакты</h2>
+
+    <div>Форма отправляет данные на удалённый сервер (httpbin.org), ответ откроется в новой вкладке.</div>
+
+    <form action="https://httpbin.org/post" method="post" target="_blank">
+      <fieldset>
+        <legend>Личные данные</legend>
+        <label>Фамилия: <input type="text" name="surname" required></label>
+        <label>Имя: <input type="text" name="firstname" required></label>
+        <label>Группа: <input type="text" name="group" required></label>
+        <label>Мобильный телефон: <input type="tel" name="phone" required></label>
+        <label>E-mail: <input type="email" name="email" required></label>
+        <label>Дата отправки: <input type="date" name="send_date" id="sd" required></label>
+        <button type="submit">Отправить</button>
+      </fieldset>
+    </form>
+
+    <div class="up"><a href="#top">К началу</a></div>
+
+  </main>
+
+  <footer>Учебный сайт</footer>
+
+  <script>
+    document.getElementById('sd').value = new Date().toISOString().slice(0, 10);
+  </script>
+
+</body>
+
+</html>

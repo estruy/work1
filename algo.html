@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Решение алгоритмической задачи — Мир кофе</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header id="top">
+    <a href="index.html">
+      <img src="img/logo.png" width="48" height="48" alt="На главную">
+    </a>
+    <h1>Мир кофе</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="sorts.html">Сорта</a>
+    <a href="brewing.html">Заваривание</a>
+    <a href="gallery.html">Галерея</a>
+    <a href="dom_read.html">DOM: чтение</a>
+    <a href="dom_change.html">DOM: события</a>
+    <a href="algo.html" class="active">Алгоритм</a>
+    <a href="contacts.html">Контакты</a>
+    <a href="order.html">Заказ</a>
+    <a href="sorts.html#arabica">К арабике</a>
+    <a href="https://ru.wikipedia.org/wiki/Кофе" target="_blank" rel="noopener">Википедия</a>
+    <a href="https://www.ico.org" target="_blank" rel="noopener">ICO</a>
+  </nav>
+
+  <main>
+
+    <h2>Решение алгоритмической задачи</h2>
+
+    <div>
+      Куб с ребром A и цилиндр с высотой H и радиусом основания R.
+      Хватит ли жидкости объёма M, чтобы заполнить первую ёмкость, вторую, обе (обе — сумма объёмов)?
+    </div>
+
+    <fieldset>
+      <label>A (ребро куба): <input type="number" id="a" value="3" min="0" step="any"></label>
+      <label>H (высота цилиндра): <input type="number" id="h" value="5" min="0" step="any"></label>
+      <label>R (радиус): <input type="number" id="r" value="2" min="0" step="any"></label>
+      <label>M (объём жидкости): <input type="number" id="m" value="60" min="0" step="any"></label>
+      <button onclick="solve()">Решить</button>
+    </fieldset>
+
+    <div class="res" id="out"></div>
+
+    <div class="up"><a href="#top">К началу</a></div>
+
+  </main>
+
+  <footer>Учебный сайт</footer>
+
+  <script>
+    /* Решение задачи: хватит ли жидкости M на куб, цилиндр и на обе ёмкости */
+    function solve() {
+      var A = +document.getElementById('a').value;
+      var H = +document.getElementById('h').value;
+      var R = +document.getElementById('r').value;
+      var M = +document.getElementById('m').value;
+      var out = document.getElementById('out');
+
+      var bad = [A, H, R, M].some(function (x) {
+        return isNaN(x) || x < 0;
+      });
+      if (bad) {
+        out.innerHTML = 'Введите неотрицательные числа';
+        return;
+      }
+
+      var v1 = A * A * A;               // объём куба
+      var v2 = Math.PI * R * R * H;     // объём цилиндра
+
+      var ok1 = M >= v1;
+      var ok2 = M >= v2;
+      var ok3 = M >= v1 + v2;
+
+      out.innerHTML =
+        'V куба = ' + v1.toFixed(2) +
+        '; V цилиндра = ' + v2.toFixed(2) +
+        '; сумма = ' + (v1 + v2).toFixed(2) +
+        '<br>Первую: ' + (ok1 ? 'да' : 'нет') +
+        '<br>Вторую: ' + (ok2 ? 'да' : 'нет') +
+        '<br>Обе: ' + (ok3 ? 'да' : 'нет');
+    }
+  </script>
+
+</body>
+
+</html>

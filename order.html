@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заказ кофе — Мир кофе</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header id="top">
+    <a href="index.html">
+      <img src="img/logo.png" width="48" height="48" alt="На главную">
+    </a>
+    <h1>Мир кофе</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="sorts.html">Сорта</a>
+    <a href="brewing.html">Заваривание</a>
+    <a href="gallery.html">Галерея</a>
+    <a href="dom_read.html">DOM: чтение</a>
+    <a href="dom_change.html">DOM: события</a>
+    <a href="algo.html">Алгоритм</a>
+    <a href="contacts.html">Контакты</a>
+    <a href="order.html" class="active">Заказ</a>
+    <a href="sorts.html#arabica">К арабике</a>
+    <a href="https://ru.wikipedia.org/wiki/Кофе" target="_blank" rel="noopener">Википедия</a>
+    <a href="https://www.ico.org" target="_blank" rel="noopener">ICO</a>
+  </nav>
+
+  <main>
+
+    <h2>Заказ кофе</h2>
+
+    <form action="https://httpbin.org/post" method="post" target="_blank">
+      <fieldset>
+        <legend>Заказ</legend>
+
+        <label>Ваше имя: <input type="text" name="customer_name" required></label>
+        <label>Сорт кофе: <input type="text" name="coffee_name" value="Арабика Бразилия"></label>
+        <label>Количество пачек: <input type="number" name="packs_count" value="1" min="1" max="20"></label>
+
+        <div>Помол:</div>
+        <label><input type="radio" name="grind" value="beans" checked> Зёрна</label>
+        <label><input type="radio" name="grind" value="fine"> Мелкий</label>
+        <label><input type="radio" name="grind" value="coarse"> Крупный</label>
+
+        <div>Дополнительно:</div>
+        <label><input type="checkbox" name="extra_gift" value="yes"> Подарочная упаковка</label>
+        <label><input type="checkbox" name="extra_sugar" value="yes"> Добавить сироп</label>
+
+        <label>Дата доставки: <input type="date" name="delivery_date"></label>
+        <label>Пароль для отслеживания заказа: <input type="password" name="order_password"></label>
+
+        <input type="hidden" name="shop_id" value="coffee-shop-01">
+        <input type="hidden" name="source" value="website">
+
+        <button type="submit">Заказать</button>
+      </fieldset>
+    </form>
+
+    <div class="up"><a href="#top">К началу</a></div>
+
+  </main>
+
+  <footer>Учебный сайт</footer>
+
+</body>
+
+</html>

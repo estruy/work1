@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Галерея — Мир кофе</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header id="top">
+    <a href="index.html">
+      <img src="img/logo.png" width="48" height="48" alt="На главную">
+    </a>
+    <h1>Мир кофе</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="sorts.html">Сорта</a>
+    <a href="brewing.html">Заваривание</a>
+    <a href="gallery.html" class="active">Галерея</a>
+    <a href="dom_read.html">DOM: чтение</a>
+    <a href="dom_change.html">DOM: события</a>
+    <a href="algo.html">Алгоритм</a>
+    <a href="contacts.html">Контакты</a>
+    <a href="order.html">Заказ</a>
+    <a href="sorts.html#arabica">К арабике</a>
+    <a href="https://ru.wikipedia.org/wiki/Кофе" target="_blank" rel="noopener">Википедия</a>
+    <a href="https://www.ico.org" target="_blank" rel="noopener">ICO</a>
+  </nav>
+
+  <main>
+
+    <h2>Галерея</h2>
+
+    <div class="toc">
+      <a href="#mini">Миниатюры</a> |
+      <a href="#tab">Таблица</a> |
+      <a href="#top">К началу</a>
+    </div>
+
+    <h3 id="mini">Миниатюры (клик — картинка 600×400 в центре нового окна)</h3>
+    <table>
+      <tr>
+        <td>
+          <a href="img/arabica.jpg" target="_blank" onclick="return openBig(this.href)"><img src="img/arabica_s.jpg" width="100" alt="Арабика"></a><br>Арабика
+        </td>
+        <td>
+          <a href="img/robusta.jpg" target="_blank" onclick="return openBig(this.href)"><img src="img/robusta_s.jpg" width="100" alt="Робуста"></a><br>Робуста
+        </td>
+        <td>
+          <a href="img/espresso.jpg" target="_blank" onclick="return openBig(this.href)"><img src="img/espresso_s.jpg" width="100" alt="Эспрессо"></a><br>Эспрессо
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="img/latte.jpg" target="_blank" onclick="return openBig(this.href)"><img src="img/latte_s.jpg" width="100" alt="Латте"></a><br>Латте
+        </td>
+        <td>
+          <a href="img/beans.jpg" target="_blank" onclick="return openBig(this.href)"><img src="img/beans_s.jpg" width="100" alt="Зёрна"></a><br>Зёрна
+        </td>
+        <td>
+          <a href="img/cezve.jpg" target="_blank" onclick="return openBig(this.href)"><img src="img/cezve_s.jpg" width="100" alt="Турка"></a><br>Турка
+        </td>
+      </tr>
+    </table>
+
+    <h3 id="tab">Таблица с фоном</h3>
+    <table width="560" height="320" background="img/bg.png">
+      <tr>
+        <th colspan="3">Кофейная таблица</th>
+      </tr>
+      <tr>
+        <td><img src="img/logo.png" width="48" alt="логотип"></td>
+        <td><a href="sorts.html">Сорта</a></td>
+        <td><a href="https://ru.wikipedia.org/wiki/Арабика" target="_blank" rel="noopener">Арабика (Википедия) ↗</a></td>
+      </tr>
+      <tr>
+        <td><img src="img/beans_s.jpg" alt="зёрна"></td>
+        <td colspan="2">Ячейка с картинкой, ссылками и фоновым изображением всей таблицы</td>
+      </tr>
+    </table>
+
+    <div class="up"><a href="#top">К началу</a></div>
+
+  </main>
+
+  <footer>Учебный сайт</footer>
+
+  <script>
+    function openBig(url) {
+      var w = 600;
+      var h = 400;
+      var left = (screen.width - w) / 2;
+      var top = (screen.height - h) / 2;
+
+      var win = window.open(url, 'big',
+        'width=' + w + ',height=' + h + ',left=' + left + ',top=' + top);
+
+      return !win;
+    }
+  </script>
+
+</body>
+
+</html>
